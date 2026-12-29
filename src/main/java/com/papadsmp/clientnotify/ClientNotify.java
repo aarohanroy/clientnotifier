@@ -1,7 +1,5 @@
 package com.papadsmp.clientnotify;
 
-import com.viaversion.viaversion.api.Via;
-import com.viaversion.viaversion.api.protocol.version.ProtocolVersion;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
@@ -32,7 +30,6 @@ public class ClientNotify extends JavaPlugin implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
 
-        // Wait 1 second (20 ticks) so the client brand packet finishes arriving
         Bukkit.getScheduler().runTaskLater(this, () -> {
             if (!player.isOnline()) return;
 
@@ -114,18 +111,6 @@ public class ClientNotify extends JavaPlugin implements Listener {
 
     private String getClientVersion(Player player) {
         int proto = player.getProtocolVersion();
-
-        if (Bukkit.getPluginManager().isPluginEnabled("ViaVersion")) {
-            try {
-                proto = Via.getAPI().getPlayerVersion(player.getUniqueId());
-                ProtocolVersion pv = ProtocolVersion.getProtocol(proto);
-                if (pv != null && pv.getName() != null && !pv.getName().startsWith("Unknown")) {
-                    return pv.getName();
-                }
-            } catch (Exception ignored) {
-            }
-        }
-
         return switch (proto) {
             // 26.x Releases
             case 779 -> "26.4.1";
