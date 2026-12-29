@@ -1,0 +1,16 @@
+name: ClientNotify
+version: 1.0.0
+main: com.papadsmp.clientnotify.ClientNotify
+api-version: '1.21'
+softdepend: [ViaVersion, floodgate]
+description: Notifies staff and checks player client brand and Minecraft version.
+commands:
+  whatstheirver?:
+    description: Check the client brand and Minecraft version of online players.
+    usage: /whatstheirver? [player]
+    aliases: [whatstheirver, clientver]
+    permission: clientnotify.alerts
+permissions:
+  clientnotify.alerts:
+    description: Receive join alerts and use /whatstheirver?.
+    default: op
